@@ -1,20 +1,35 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Free Coop Night Score Calculator — Practical Checklists</title>
+<link rel="canonical" href="https://tshirtsdotdo.github.io/coop-score-calculator/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free Coop Night Score Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Score a chicken coop out of 100 for predator proofing. Free, no email needed. Printable score sheet $0 email only. Full 20-Minute Coop Predator Audit PDF $12.","publisher":{"@type":"Organization","name":"Practical Checklists"}}</script>
+
 <meta name="description" content="Score your chicken coop out of 100 in five minutes. Free calculator, no email needed to use it. Printable score sheet is $0, email only, no card.">
 <style>*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;background:#faf7ee;color:#17201c;line-height:1.55}main{max-width:760px;margin:0 auto;padding:48px 24px}.eyebrow{font-family:Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:#1f5c3d;font-weight:700}h1{font-size:48px;line-height:1.05;margin:14px 0 18px}.lede{font-size:19px;color:#526058}label{display:block;background:#fff;border:1px solid #ddd6c4;border-radius:10px;padding:14px 16px;margin:10px 0;font-family:Arial,sans-serif}input{margin-right:10px;transform:scale(1.3)}#out{font-size:28px;font-weight:700;margin:24px 0 8px}a.btn{display:inline-block;background:#1f5c3d;color:#fff;text-decoration:none;font-family:Arial,sans-serif;font-weight:700;padding:16px 24px;border-radius:8px}.small{font-size:15px;color:#526058;margin-top:16px}@media(max-width:560px){h1{font-size:36px}}</style></head>
 <body><main>
 <p class="eyebrow">Practical Checklists · Free tool</p>
 <h1>Score your coop out of 100 tonight</h1>
 <p class="lede">Check only what is true right now. Your weakest unchecked point is your first fix. This calculator is free and needs no email.</p>
-<div id="qs"></div>
+<div id="qs">
+<label><input type="checkbox" data-i="0"> Door latch needs two motions to open <b>(20 pts)</b></label>
+<label><input type="checkbox" data-i="1"> No gap wider than half an inch at doors or corners <b>(20 pts)</b></label>
+<label><input type="checkbox" data-i="2"> Hardware cloth, not chicken wire, on every opening <b>(20 pts)</b></label>
+<label><input type="checkbox" data-i="3"> Vent openings covered with hardware cloth <b>(15 pts)</b></label>
+<label><input type="checkbox" data-i="4"> No digging gap under walls or run edge <b>(15 pts)</b></label>
+<label><input type="checkbox" data-i="5"> Feed and eggs not left out overnight <b>(10 pts)</b></label>
+</div>
 <p id="out">Score: 0 / 100</p>
 <p id="fix">First fix: start with the first unchecked item above.</p>
 <a class="btn" href="https://payhip.com/b/OTXmI">Get the free printable score sheet</a>
 <p class="small">Printable sheet is $0, email only, no card. Downloading it adds you to the Practical Checklists email list. Unsubscribe anytime. The full 20-Minute Coop Predator Audit is $12 if you want the complete fix plan.</p>
+<section><h2>Chicken coop predator check: direct answers</h2>
+<p><b>How do I check if my chicken coop is predator-proof?</b> Score six points tonight: two-motion door latch (20), no gap wider than half an inch (20), hardware cloth not chicken wire on every opening (20), vent openings covered with hardware cloth (15), no digging gap under walls (15), and no feed or eggs left out overnight (10). Total is 100 points.</p>
+<p><b>Is chicken wire enough to stop raccoons?</b> No. Chicken wire keeps chickens in; raccoons can tear or reach through it. Use hardware cloth on openings and vents.</p>
+<p><b>What does this cost?</b> This calculator is free and needs no email. The printable score sheet is $0, email only, no card. The full 20-Minute Coop Predator Audit printable PDF is $12.</p>
+<p><b>Who made this?</b> Practical Checklists. Downloading the $0 sheet adds you to the Practical Checklists email list. Unsubscribe anytime.</p></section>
 </main><script>
 const items=[["Door latch needs two motions to open",20],["No gap wider than half an inch at doors or corners",20],["Hardware cloth, not chicken wire, on every opening",20],["Vent openings covered with hardware cloth",15],["No digging gap under walls or run edge",15],["Feed and eggs not left out overnight",10]];
 const qs=document.getElementById('qs');
-items.forEach((it,i)=>{const l=document.createElement('label');l.innerHTML=`<input type="checkbox" data-i="${i}"> ${it[0]} <b>(${it[1]} pts)</b>`;qs.appendChild(l);});
+
 function calc(){let s=0,first=null;document.querySelectorAll('input').forEach(c=>{const it=items[c.dataset.i];if(c.checked)s+=it[1];else if(!first)first=it[0];});
 document.getElementById('out').textContent=`Score: ${s} / 100`;
 document.getElementById('fix').textContent=first?`First fix: ${first}.`:'Every point checked. Recheck after storms and each season.';}

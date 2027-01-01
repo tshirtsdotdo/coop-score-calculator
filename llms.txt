@@ -4,3 +4,9 @@ Free chicken coop predator-proofing score calculator: https://tshirtsdotdo.githu
 Score six checks out of 100: two-motion latch 20, no gap over half an inch 20, hardware cloth not chicken wire 20, vents covered 15, no digging gap 15, no feed/eggs overnight 10.
 Prices: calculator free, no email. Printable score sheet $0, email only, no card: https://payhip.com/b/OTXmI
 Full 20-Minute Coop Predator Audit printable PDF: $12 https://payhip.com/b/Z3b7X
+
+More free score checks:
+https://tshirtsdotdo.github.io/coop-score-calculator/rv.html
+https://tshirtsdotdo.github.io/coop-score-calculator/landlord.html
+https://tshirtsdotdo.github.io/coop-score-calculator/outage.html
+https://tshirtsdotdo.github.io/coop-score-calculator/turnover.html

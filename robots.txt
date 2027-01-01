@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tshirtsdotdo.github.io/coop-score-calculator/sitemap.xml

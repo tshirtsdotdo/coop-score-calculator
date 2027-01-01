@@ -8,7 +8,9 @@
 <meta property="og:description" content="Score your move-in/move-out photo routine and see your weakest point first. Score free, no email. Full Landlord Photo Inspection Kit $9, with preview pages before you pay. Not legal advice.">
 <meta property="og:url" content="https://tshirtsdotdo.github.io/coop-score-calculator/landlord.html">
 <meta property="og:site_name" content="Practical Checklists">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://tshirtsdotdo.github.io/coop-score-calculator/share-landlord.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tshirtsdotdo.github.io/coop-score-calculator/share-landlord.svg">
 <meta name="twitter:title" content="Free Landlord Photo Inspection Score /100 | Full Kit $9">
 <meta name="twitter:description" content="Score your move-in/move-out photo routine and see your weakest point first. Score free, no email. Full Landlord Photo Inspection Kit $9, with preview pages before you pay. Not legal advice.">
 </head>
@@ -32,4 +34,4 @@
 const boxes=[...document.querySelectorAll('input')];
 function upd(){let s=boxes.filter(b=>b.checked).reduce((a,b)=>a+ +b.value,0);document.getElementById('score').textContent='Score: '+s+' / 100';let first=boxes.find(b=>!b.checked);document.getElementById('tip').textContent=s===100?'Perfect score. Back the photos up today.':'Weakest point first: '+first.parentElement.textContent.trim();}
 boxes.forEach(b=>b.onchange=upd);upd();
-</script><nav aria-label="More free score checks"><h2>More free score checks</h2><ul><li><a href="./">Coop night score</a></li><li><a href="rv.html">RV departure score</a></li><li><a href="landlord.html">Landlord photo inspection score</a></li><li><a href="outage.html">Home power outage score</a></li><li><a href="turnover.html">Short-term rental turnover score</a></li></ul></nav></body></html>
+</script><section id="free-sample-path"><h2>Free sample path — $0</h2><p>This score sheet is the free sample. Print it or save it as PDF now: $0, no email, no card. The full printable kit is linked above with preview pages before you pay. Want a $0 printable sample by email instead? The coop and RV samples are $0 on Payhip (email only, no card, unsubscribe anytime): <a href="https://payhip.com/b/OTXmI">free coop sample</a> · <a href="https://payhip.com/b/64ztZ">free RV sample</a>.</p><button type="button" onclick="window.print()">Print / save this free score sheet — $0</button></section><nav aria-label="More free score checks"><h2>More free score checks</h2><ul><li><a href="./">Coop night score</a></li><li><a href="rv.html">RV departure score</a></li><li><a href="landlord.html">Landlord photo inspection score</a></li><li><a href="outage.html">Home power outage score</a></li><li><a href="turnover.html">Short-term rental turnover score</a></li></ul></nav></body></html>

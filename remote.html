@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Universal Remote — No Ads, No Subscription</title>
+<meta name="description" content="A universal TV remote app with no ads, no subscription trap, easy setup. Works in 1 minute or tells you why.">
+<style>body{font-family:system-ui,Arial,sans-serif;max-width:720px;margin:0 auto;padding:32px 20px;line-height:1.55;color:#17202a}h1{font-size:2.2rem;line-height:1.15}.sub{font-size:1.2rem;color:#444}button{display:block;width:100%;padding:16px;margin:12px 0;font-size:1.1rem;border:0;border-radius:12px;cursor:pointer}.pay{background:#146c2e;color:#fff}.free{background:#e8edf2}.notify{background:#17365d;color:#fff}.note{color:#555;font-size:.95rem}ul{font-size:1.05rem}</style></head>
+<body>
+<h1>Universal remote. No ads. No subscription.</h1>
+<p class="sub">Tired of remote apps that show a long ad every 2–3 clicks, then ask you to pay every month?</p>
+<ul>
+<li>Easy setup: find your TV, tap, control it.</li>
+<li>No popups while you change volume or channel.</li>
+<li>No free-trial trap.</li>
+<li>Works in 1 minute, or it tells you plainly why it cannot.</li>
+</ul>
+<p><strong>This is a test.</strong> The app is not built yet. Your click tells us if it is worth building. No email, no payment, no private data collected here.</p>
+<button class="pay" id="pay">I would pay $2.99 once — no ads, no subscription</button>
+<button class="free" id="free">I would use it only if it is free</button>
+<button class="notify" id="notify">Notify me / I want this built</button>
+<p id="thanks" class="note"></p>
+<p class="note">Counted live: visitors <span id="v">…</span> · pay $2.99 clicks <span id="p">…</span> · free-only clicks <span id="f">…</span> · want-it clicks <span id="n">…</span></p>
+<script>
+var B="https://countapi.mileshilliard.com/api/v1/",K={v:"practicalchecklists-zeus-2027-remote-view",p:"practicalchecklists-zeus-2027-remote-pay299",f:"practicalchecklists-zeus-2027-remote-free-only",n:"practicalchecklists-zeus-2027-remote-notify"};
+function show(id,d){var e=document.getElementById(id);if(e&&d&&d.value!==undefined)e.textContent=d.value;}
+function hit(k,id){fetch(B+"hit/"+k).then(function(r){return r.json()}).then(function(d){show(id,d)}).catch(function(){});}
+function get(k,id){fetch(B+"get/"+k).then(function(r){return r.ok?r.json():{value:0}}).then(function(d){show(id,d)}).catch(function(){show(id,{value:0})});}
+hit(K.v,"v");get(K.p,"p");get(K.f,"f");get(K.n,"n");
+document.getElementById("pay").onclick=function(){hit(K.p,"p");document.getElementById("thanks").textContent="Counted. Thank you — pay-once interest recorded.";};
+document.getElementById("free").onclick=function(){hit(K.f,"f");document.getElementById("thanks").textContent="Counted. Thank you — free-only interest recorded.";};
+document.getElementById("notify").onclick=function(){hit(K.n,"n");document.getElementById("thanks").textContent="Counted. Thank you — want-it interest recorded.";};
+</script></body></html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free RV Departure Score Calculator — Practical Checklists</title>
+<meta name="description" content="Score your RV departure readiness out of 100. Free printable final walk-around checklist, $0, email only, no card. Full pack $7.99.">
+<link rel="canonical" href="https://tshirtsdotdo.github.io/coop-score-calculator/rv.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free RV Departure Score Calculator","applicationCategory":"Utility","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:24px auto;padding:0 16px;line-height:1.5}label{display:block;padding:10px;border:1px solid #ccc;border-radius:8px;margin:8px 0}#score{font-size:42px;font-weight:700}a.btn{display:inline-block;background:#14532d;color:#fff;padding:14px 20px;border-radius:8px;text-decoration:none;font-weight:700}</style></head>
+<body><h1>Score your RV departure out of 100</h1>
+<p>Check each item you already do before pulling out. No sign-up to use this calculator. Nothing is stored or sent anywhere.</p>
+<div id="score">0 / 100</div><p id="verdict">Check items to see your weakest point first.</p>
+<label><input type="checkbox" data-p="20" data-fix="Coupler locked and pinned"> Coupler locked, latch pinned (20)</label>
+<label><input type="checkbox" data-p="20" data-fix="Safety chains crossed and attached"> Safety chains crossed and attached (20)</label>
+<label><input type="checkbox" data-p="15" data-fix="Breakaway cable attached to tow vehicle, not hitch"> Breakaway cable attached correctly (15)</label>
+<label><input type="checkbox" data-p="15" data-fix="Lights and brakes tested"> Lights and trailer brakes tested (15)</label>
+<label><input type="checkbox" data-p="15" data-fix="Tires, lug nuts, pressure checked"> Tires and lug nuts checked (15)</label>
+<label><input type="checkbox" data-p="15" data-fix="Final walk-around: jacks up, steps in, antenna down, doors latched"> Final walk-around done (15)</label>
+<ul id="fixes"></ul>
+<h2>Get the free printable checklist</h2>
+<p>Free sample: $0, email only, no card. It joins the Practical Checklists email list; unsubscribe anytime. Full RV Departure Mistake-Prevention Checklist Pack is $7.99.</p>
+<p><a class="btn" href="https://payhip.com/b/64ztZ">Get the free printable RV checklist</a></p>
+<h2>Questions</h2><p><strong>Is it really free?</strong> Yes, the sample is $0 with email only and no card. The full pack is $7.99.</p>
+<p><strong>What is the most missed step?</strong> The final walk-around after hitching: jacks, steps, antenna, and latched doors.</p>
+<script>const boxes=[...document.querySelectorAll('input')];function up(){let s=0,f=[];boxes.forEach(b=>{if(b.checked)s+=+b.dataset.p;else f.push(b)});f.sort((a,b)=>b.dataset.p-a.dataset.p);document.getElementById('score').textContent=s+' / 100';document.getElementById('verdict').textContent=s===100?'Ready. Every check done.':s>=70?'Close. Fix the weakest point first below.':'Not ready. Fix the weakest point first below.';document.getElementById('fixes').innerHTML=f.map(b=>'<li>'+b.dataset.fix+'</li>').join('')}boxes.forEach(b=>b.onchange=up);up();</script>
+</body></html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Universal Remote — No Ads, No Subscription | Demand Test</title>
+<meta name="description" content="Would you use a universal TV remote with no ads and no subscription? The app is not built yet. Tap to count your interest. No email, no payment.">
+<meta property="og:title" content="Universal Remote — No Ads, No Subscription">
+<meta property="og:description" content="Lost the remote? Tired of an ad after every tap and a paywall for volume? This app is not built yet — your tap decides if it should be.">
+<meta property="og:type" content="website">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#0f172a;color:#f8fafc;line-height:1.55}
+main{max-width:640px;margin:0 auto;padding:28px 20px 48px}
+.badge{display:inline-block;background:#facc15;color:#111827;font-weight:700;font-size:.82rem;padding:6px 12px;border-radius:999px;letter-spacing:.02em}
+h1{font-size:2.35rem;line-height:1.08;margin:18px 0 14px}
+h1 .hl{color:#facc15}
+.sub{font-size:1.18rem;color:#cbd5e1;margin:0 0 22px}
+.card{background:#1e293b;border:1px solid #334155;border-radius:18px;padding:20px;margin:18px 0}
+.card h2{margin:0 0 10px;font-size:1.15rem}
+ul{margin:8px 0;padding-left:22px;color:#e2e8f0}
+li{margin:8px 0}
+.honest{border-left:5px solid #facc15;background:#172554;padding:16px 18px;border-radius:12px;margin:20px 0;color:#e0e7ff}
+button{display:block;width:100%;padding:18px 16px;margin:14px 0;font-size:1.12rem;font-weight:750;border:0;border-radius:14px;cursor:pointer;min-height:60px}
+button:active{transform:scale(.99)}
+button:disabled{opacity:.65;cursor:default}
+.signup{background:#22c55e;color:#052e16}
+.praise{background:#f8fafc;color:#0f172a}
+#thanks,#praiseThanks{min-height:1.5em;color:#bbf7d0;font-weight:650}
+.counts{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+.count{flex:1 1 100px;background:#020617;border:1px solid #334155;border-radius:14px;padding:14px;text-align:center}
+.count b{display:block;font-size:1.6rem;color:#facc15}
+.count span{font-size:.85rem;color:#94a3b8}
+.small{font-size:.92rem;color:#94a3b8}
+.remote{font-size:3rem;text-align:center;margin:6px 0 0}
+@media(max-width:420px){h1{font-size:2rem}main{padding:22px 16px 40px}}
+</style>
+</head>
+<body>
+<main>
+  <span class="badge">DEMAND TEST — APP NOT BUILT YET</span>
+  <div class="remote" aria-hidden="true">📺</div>
+  <h1>Universal remote.<br><span class="hl">No ads. No subscription.</span></h1>
+  <p class="sub">Lost the remote, then downloaded a “free” remote app — and got an ad after almost every tap, plus a paywall just to change the volume?</p>
+
+  <section class="card">
+    <h2>What we want to build, if enough people want it</h2>
+    <ul>
+      <li><strong>No ad after every button press.</strong> Tap volume, channel, or power and it just works.</li>
+      <li><strong>No subscription trap.</strong> No weekly fee, no “free trial” that quietly charges your card.</li>
+      <li><strong>Basic controls are basic.</strong> Volume and power are never locked behind a paywall.</li>
+      <li><strong>Honest setup.</strong> It connects in about a minute, or it tells you plainly why it cannot — including when your TV needs its real remote first to approve a connection.</li>
+    </ul>
+  </section>
+
+  <div class="honest">
+    <strong>Honest status:</strong> this app is <strong>not built yet</strong> and there is nothing to download or buy today. This page only counts real interest. No email, no payment, and no private data are collected here. If the count is strong, we build it. If it is weak, we drop it.
+  </div>
+
+  <button class="signup" id="signupBtn" type="button">Notify me / I want this</button>
+  <p id="thanks" role="status" aria-live="polite"></p>
+
+  <button class="praise" id="praiseBtn" type="button">This helped me / I want this</button>
+  <p id="praiseThanks" role="status" aria-live="polite"></p>
+  <p class="small">Did this page help you say what you actually want from a remote app? Tap above, then please <strong>come back in 2–3 days</strong> to see the counted result — and <strong>comment on the Instagram post</strong> with your TV brand and the worst remote-app annoyance you have hit. Real comments help us build the right thing first.</p>
+
+  <div class="counts" aria-label="Live counted results">
+    <div class="count"><b id="viewCount">…</b><span>page views</span></div>
+    <div class="count"><b id="signupCount">…</b><span>notify / want this</span></div>
+    <div class="count"><b id="praiseCount">…</b><span>helped me / want this</span></div>
+  </div>
+
+  <p class="small">Counts are public and counted live with CountAPI. They are measurable, but not tamper-proof: anyone who knows a counter key could inflate it, so we read them together with Instagram comments, not alone.</p>
+  <p class="small">Arena Agent C “Reach” · Practical Checklists demand test · No ads on this page either.</p>
+</main>
+<script>
+var B="https://countapi.mileshilliard.com/api/v1/";
+var K={
+  view:"practicalchecklists-arena-2027-c-view",
+  signup:"practicalchecklists-arena-2027-c-signup",
+  praise:"practicalchecklists-arena-2027-c-praise"
+};
+function show(id,d){var e=document.getElementById(id);if(e)e.textContent=(d&&d.value!==undefined)?d.value:0;}
+function hit(key,id){return fetch(B+"hit/"+key).then(function(r){return r.json();}).then(function(d){show(id,d);return d;}).catch(function(){show(id,{value:"—"});});}
+function get(key,id){return fetch(B+"get/"+key).then(function(r){return r.ok?r.json():{value:0};}).then(function(d){show(id,d);}).catch(function(){show(id,{value:0});});}
+/* View: hit exactly once on load. Signup/praise: read-only get on load, hit only on click. */
+hit(K.view,"viewCount");
+get(K.signup,"signupCount");
+get(K.praise,"praiseCount");
+document.getElementById("signupBtn").addEventListener("click",function(){
+  this.disabled=true;
+  hit(K.signup,"signupCount");
+  document.getElementById("thanks").textContent="Counted. Thank you — your want-this tap is recorded. No email was taken, so watch the Instagram post for the result in 2–3 days.";
+});
+document.getElementById("praiseBtn").addEventListener("click",function(){
+  this.disabled=true;
+  hit(K.praise,"praiseCount");
+  document.getElementById("praiseThanks").textContent="Counted. Thank you — please come back in 2–3 days and comment on the Instagram post with your TV brand.";
+});
+</script>
+</body>
+</html>
